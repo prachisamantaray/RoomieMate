@@ -12,6 +12,10 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import Dashboard from './pages/Dashboard';
 import Requests from './pages/Requests';
+import Chat from './pages/Chat';
+import Admin from './pages/Admin';
+
+import AdminRoute from './components/AdminRoute';
 
 // Styles
 import './styles/main.css';
@@ -29,7 +33,7 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
 
-              {/* Protected Routes */}
+              {/* Protected User Routes */}
               <Route 
                 path="/dashboard" 
                 element={
@@ -52,6 +56,24 @@ function App() {
                   <ProtectedRoute>
                     <Requests />
                   </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/chat" 
+                element={
+                  <ProtectedRoute>
+                    <Chat />
+                  </ProtectedRoute>
+                } 
+              />
+
+              {/* Admin Protected Route */}
+              <Route 
+                path="/admin" 
+                element={
+                  <AdminRoute>
+                    <Admin />
+                  </AdminRoute>
                 } 
               />
             </Routes>

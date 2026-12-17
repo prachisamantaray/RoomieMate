@@ -4,8 +4,13 @@ import { useAuth } from '../context/AuthContext';
 import '../styles/Navbar.css';
 
 const Navbar = () => {
-  const { currentUser, logout } = useAuth();
+  const { currentUser, userRole, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
+
+  console.log("=== ADMIN NAV DEBUG ===");
+  console.log("Navbar currentUser:", currentUser?.email, currentUser?.uid);
+  console.log("Navbar userRole:", userRole);
+  console.log("Navbar isAdmin:", isAdmin);
 
   const handleLogout = async () => {
     try {
@@ -64,6 +69,24 @@ const Navbar = () => {
                     Requests
                   </NavLink>
                 </li>
+                <li>
+                  <NavLink 
+                    to="/chat" 
+                    className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                  >
+                    Chat
+                  </NavLink>
+                </li>
+                {isAdmin && (
+                  <li>
+                    <NavLink 
+                      to="/admin" 
+                      className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                    >
+                      Admin
+                    </NavLink>
+                  </li>
+                )}
               </>
             )}
           </ul>

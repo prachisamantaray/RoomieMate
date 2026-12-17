@@ -1,0 +1,78 @@
+/* RoomieMatch Admin Styling */
+
+.admin-page-container {
+  padding: 3rem 1.5rem 5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.admin-header-card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.admin-header-card h1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.025em;
+}
+
+.admin-subtext {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.admin-info-box {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.admin-info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.admin-info-item span {
+  color: var(--text-secondary);
+}
+
+.admin-info-item strong {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.admin-placeholder-box {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background-color: #fafdfc;
+}
+
+.admin-placeholder-box h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.admin-placeholder-box p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 460px;
+  margin: 0 auto;
+}

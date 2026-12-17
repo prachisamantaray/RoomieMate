@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { doc, getDoc, collection, getDocs, addDoc, serverTimestamp, query, where } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { useAuth } from '../context/AuthContext';
@@ -9,6 +9,7 @@ import '../styles/Dashboard.css';
 
 const Dashboard = () => {
   const { currentUser } = useAuth();
+  const navigate = useNavigate();
 
   // Data states
   const [userProfile, setUserProfile] = useState(null);
@@ -424,8 +425,11 @@ const Dashboard = () => {
                       Request Sent
                     </button>
                   ) : reqStatus === 'accepted' ? (
-                    <button className="btn btn-outline" disabled>
-                      Connected
+                    <button 
+                      className="btn btn-primary"
+                      onClick={() => navigate('/chat', { state: { targetUserId: candidate.id } })}
+                    >
+                      Chat
                     </button>
                   ) : (
                     <button

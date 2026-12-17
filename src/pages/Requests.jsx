@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { collection, query, where, getDocs, doc, getDoc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { useAuth } from '../context/AuthContext';
@@ -8,6 +9,7 @@ import '../styles/Requests.css';
 
 const Requests = () => {
   const { currentUser } = useAuth();
+  const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState('received'); // 'received' | 'sent'
   const [receivedRequests, setReceivedRequests] = useState([]);
@@ -255,8 +257,11 @@ const Requests = () => {
                         </button>
                       </>
                     ) : req.status === 'accepted' ? (
-                      <button className="btn btn-outline" disabled>
-                        Connected
+                      <button 
+                        className="btn btn-primary"
+                        onClick={() => navigate('/chat', { state: { targetUserId: req.senderId } })}
+                      >
+                        Chat
                       </button>
                     ) : (
                       <button className="btn btn-secondary" disabled>
@@ -312,9 +317,18 @@ const Requests = () => {
                       </button>
                     )}
                     
-                    <button className="btn btn-secondary" disabled>
-                      Status: {req.status}
-                    </button>
+                    {req.status === 'accepted' ? (
+                      <button 
+                        className="btn btn-primary"
+                        onClick={() => navigate('/chat', { state: { targetUserId: req.receiverId } })}
+                      >
+                        Chat
+                      </button>
+                    ) : (
+                      <button className="btn btn-secondary" disabled>
+                        Status: {req.status}
+                      </button>
+                    )}
                   </div>
 
                 </div>
