@@ -6,12 +6,16 @@ import '../styles/Home.css';
 const Home = () => {
   return (
     <div className="home-scrapbook-page">
-      
-      {/* FIX 1: HERO SECTION WITH SOFT SEAMLESS BLENDING SKY & CLOUD BACKGROUND */}
-      <section 
-        className="hero-scrapbook"
+      <div
+        className="home-sky-backdrop"
         style={{ backgroundImage: `url(${homepageImages.heroSkyBg})` }}
+        aria-hidden="true"
       >
+        <div className="home-sky-veil"></div>
+      </div>
+
+      {/* FIX 1: HERO SECTION WITH SOFT SEAMLESS BLENDING SKY & CLOUD BACKGROUND */}
+      <section className="hero-scrapbook">
         <div className="hero-sky-overlay"></div>
 
         <div className="hero-scrapbook-container">
@@ -89,10 +93,7 @@ const Home = () => {
       </section>
 
       {/* SECTION 3: LARGE IMAGE BANNER */}
-      <section 
-        className="home-banner-section"
-        style={{ backgroundImage: `url(${homepageImages.bannerGroup})` }}
-      >
+      <section className="home-banner-section">
         <div className="banner-dark-overlay"></div>
         <div className="banner-text-box">
           <h2 className="banner-headline">MATCH. CONNECT. LIVE TOGETHER.</h2>
@@ -216,10 +217,7 @@ const Home = () => {
       </section>
 
       {/* SECTION 6: LIFESTYLE IMAGE BANNER */}
-      <section 
-        className="home-lifestyle-banner"
-        style={{ backgroundImage: `url(${homepageImages.cookingBanner})` }}
-      >
+      <section className="home-lifestyle-banner">
         <div className="lifestyle-overlay"></div>
         <div className="lifestyle-caption-box">
           <h2>The right roommate can make a place feel like home. ♡</h2>
@@ -260,10 +258,7 @@ const Home = () => {
       </section>
 
       {/* SECTION 8: FINAL CTA */}
-      <section 
-        className="home-final-cta"
-        style={{ backgroundImage: `url(${homepageImages.finalCtaBackdrop})` }}
-      >
+      <section className="home-final-cta">
         <div className="final-overlay"></div>
         
         <div className="final-cta-box">

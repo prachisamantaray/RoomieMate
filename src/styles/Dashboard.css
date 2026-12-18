@@ -64,10 +64,10 @@
   font-family: inherit;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  background-color: var(--bg-color);
+  background-color: var(--surface-warm);
   color: var(--text-primary);
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .filter-control:focus {
@@ -130,9 +130,9 @@
 }
 
 .match-score-badge {
-  background-color: var(--accent-light);
+  background-color: var(--yellow-accent);
   color: var(--primary-color);
-  border: 1px solid #bce0d5;
+  border: 1px solid var(--yellow-hover);
   padding: 0.4rem 0.8rem;
   border-radius: var(--radius-pill);
   font-size: 0.9rem;
@@ -149,7 +149,8 @@
 }
 
 .match-budget-box {
-  background-color: var(--surface-alt);
+  background-color: var(--surface-warm);
+  border: 1px solid var(--border-warm);
   padding: 0.65rem 0.9rem;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
@@ -199,8 +200,8 @@
 }
 
 .breakdown-box {
-  background-color: var(--bg-color);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-note);
+  border: 1px solid var(--border-warm);
   border-radius: var(--radius-md);
   padding: 1rem;
   margin-bottom: 1.25rem;
@@ -332,10 +333,10 @@
 }
 
 .modal-detail-item {
-  background-color: var(--bg-color);
+  background-color: var(--surface-warm);
   padding: 0.85rem 1rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-warm);
 }
 
 .modal-detail-item label {

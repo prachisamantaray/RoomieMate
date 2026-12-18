@@ -51,7 +51,7 @@
 }
 
 .tab-count-badge {
-  background-color: var(--primary-light);
+  background-color: var(--yellow-accent);
   color: var(--primary-color);
   font-size: 0.8rem;
   font-weight: 700;
@@ -108,15 +108,15 @@
 }
 
 .status-pending {
-  background-color: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fde68a;
+  background-color: var(--yellow-soft);
+  color: #854d0e;
+  border: 1px solid var(--yellow-accent);
 }
 
 .status-accepted {
   background-color: var(--accent-light);
   color: var(--primary-color);
-  border: 1px solid #bce0d5;
+  border: 1px solid var(--accent-border);
 }
 
 .status-rejected {
@@ -126,7 +126,8 @@
 }
 
 .request-meta-box {
-  background-color: var(--surface-alt);
+  background-color: var(--surface-warm);
+  border: 1px solid var(--border-warm);
   padding: 0.75rem 0.9rem;
   border-radius: var(--radius-sm);
   font-size: 0.875rem;

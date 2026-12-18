@@ -88,11 +88,11 @@
   font-family: inherit;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  background-color: var(--bg-color);
+  background-color: var(--surface-warm);
   color: var(--text-primary);
   outline: none;
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .select-input:focus {
@@ -102,7 +102,7 @@
 
 .success-banner {
   background-color: var(--accent-light);
-  border: 1px solid #b7dfd3;
+  border: 1px solid var(--accent-border);
   color: var(--primary-color);
   font-size: 0.95rem;
   font-weight: 600;

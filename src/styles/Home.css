@@ -5,12 +5,41 @@
   --handwritten-font: 'Caveat', cursive;
 }
 
-/* HERO SECTION WITH SOFT SEAMLESS BLENDING SKY & CLOUD BACKGROUND */
-.hero-scrapbook {
+/* CONTINUOUS PAGE-LEVEL SKY BACKGROUND */
+.home-scrapbook-page {
   position: relative;
+  isolation: isolate;
+}
+
+.home-scrapbook-page > section {
+  position: relative;
+  z-index: 1;
+}
+
+.home-sky-backdrop {
+  position: fixed;
+  inset: 0;
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-sky-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(238, 245, 247, 0.32) 0%,
+    rgba(244, 248, 250, 0.5) 55%,
+    rgba(238, 245, 247, 0.42) 100%
+  );
+}
+
+/* HERO SECTION WITH SOFT SEAMLESS BLENDING SKY & CLOUD BACKGROUND */
+.hero-scrapbook {
+  position: relative;
   min-height: 85vh;
   padding: 4.5rem 1.5rem 5.5rem;
   display: flex;
@@ -25,7 +54,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(180deg, rgba(238, 245, 247, 0.45) 0%, rgba(248, 244, 235, 0.95) 100%);
+  background: transparent;
   z-index: 1;
 }
 
@@ -209,10 +238,10 @@
   height: 150px;
 }
 
-/* SECTION 2: INTRODUCTION (SOFT WARM CREAM BACKGROUND) */
+/* SECTION 2: INTRODUCTION (TRANSPARENT OVER CONTINUOUS SKY) */
 .home-intro-section {
   padding: 6rem 0;
-  background-color: #f8f4eb;
+  background-color: transparent;
 }
 
 .intro-container {
@@ -271,15 +300,12 @@
   border-radius: 4px;
 }
 
-/* SECTION 3: LARGE IMAGE STATEMENT */
+/* SECTION 3: STATEMENT BANNER */
 .home-banner-section {
   position: relative;
   width: 100%;
   height: 55vh;
   min-height: 380px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -293,7 +319,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(15, 35, 30, 0.65);
+  background: rgba(15, 35, 30, 0.5);
   z-index: 1;
 }
 
@@ -319,10 +345,10 @@
   font-weight: 500;
 }
 
-/* SECTION 4: HOW ROOMIEMATCH WORKS (SOFT PALE BLUE BACKGROUND) */
+/* SECTION 4: HOW ROOMIEMATCH WORKS (TRANSPARENT OVER CONTINUOUS SKY) */
 .home-how-section {
   padding: 6rem 0;
-  background-color: #eef5f7;
+  background-color: transparent;
   position: relative;
 }
 
@@ -444,12 +470,12 @@
   line-height: 1.6;
 }
 
-/* SECTION 5: COMPATIBILITY (SOFT WARM CREAM BACKGROUND) */
+/* SECTION 5: COMPATIBILITY (TRANSPARENT OVER CONTINUOUS SKY) */
 .home-compatibility-section {
   padding: 6rem 0;
-  background-color: #f8f4eb;
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  background-color: transparent;
+  border-top: 1px solid rgba(216, 226, 220, 0.55);
+  border-bottom: 1px solid rgba(216, 226, 220, 0.55);
 }
 
 .compatibility-grid {
@@ -558,15 +584,12 @@
   height: 180px;
 }
 
-/* SECTION 6: LIFESTYLE IMAGE BANNER */
+/* SECTION 6: LIFESTYLE CAPTION BANNER */
 .home-lifestyle-banner {
   position: relative;
   width: 100%;
   height: 50vh;
   min-height: 350px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -579,7 +602,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(15, 23, 42, 0.38);
   z-index: 1;
 }
 
@@ -599,12 +622,12 @@
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
-/* SECTION 7: WHY ROOMIEMATCH - "BUILT AROUND REAL EVERYDAY COMPATIBILITY" (SOFT PALE BLUE BACKGROUND) */
+/* SECTION 7: WHY ROOMIEMATCH - "BUILT AROUND REAL EVERYDAY COMPATIBILITY" (TRANSPARENT OVER CONTINUOUS SKY) */
 .home-why-section {
   padding: 6rem 0;
-  background-color: #eef5f7;
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  background-color: transparent;
+  border-top: 1px solid rgba(216, 226, 220, 0.55);
+  border-bottom: 1px solid rgba(216, 226, 220, 0.55);
 }
 
 .why-title {
@@ -660,9 +683,6 @@
   width: 100%;
   height: 60vh;
   min-height: 420px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -677,7 +697,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(180deg, rgba(20, 69, 61, 0.75) 0%, rgba(14, 51, 45, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(20, 69, 61, 0.56) 0%, rgba(14, 51, 45, 0.72) 100%);
   z-index: 1;
 }
 
