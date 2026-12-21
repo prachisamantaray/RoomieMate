@@ -4,6 +4,7 @@ import { doc, getDoc, collection, getDocs, addDoc, serverTimestamp, query, where
 import { db } from '../firebase/config';
 import { useAuth } from '../context/AuthContext';
 import { calculateCompatibility } from '../utils/compatibility';
+import { getProfileAvatar, handleAvatarError } from '../utils/avatar';
 import ProfileModal from '../components/ProfileModal';
 import '../styles/Dashboard.css';
 
@@ -347,9 +348,17 @@ const Dashboard = () => {
               <div key={candidate.id} className="match-card">
                 
                 <div className="match-card-header">
-                  <div className="match-user-title">
-                    <h2>{candidate.name}, {candidate.age}</h2>
-                    <p className="match-user-location">📍 {candidate.city} • {candidate.college}</p>
+                  <div className="match-user-info">
+                    <img
+                      src={getProfileAvatar(candidate)}
+                      alt={candidate.name || 'Roommate'}
+                      className="match-avatar"
+                      onError={(e) => handleAvatarError(e, candidate)}
+                    />
+                    <div className="match-user-title">
+                      <h2>{candidate.name}, {candidate.age}</h2>
+                      <p className="match-user-location">📍 {candidate.city} • {candidate.college}</p>
+                    </div>
                   </div>
                   <div className="match-score-badge">
                     {candidate.overallScore}% Match

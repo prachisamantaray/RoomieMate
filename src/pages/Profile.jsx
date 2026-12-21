@@ -2,6 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { useAuth } from '../context/AuthContext';
+import {
+  PRESET_AVATARS,
+  getProfileAvatar,
+  handleAvatarError,
+  resizeImageToDataUrl
+} from '../utils/avatar';
 import '../styles/Auth.css';
 import '../styles/Profile.css';
 
@@ -22,6 +28,7 @@ const Profile = () => {
   const [cooking, setCooking] = useState('Sometimes');
   const [guests, setGuests] = useState('Sometimes');
   const [socialPreference, setSocialPreference] = useState('Balanced');
+  const [photoURL, setPhotoURL] = useState('');
 
   // UI state
   const [loading, setLoading] = useState(true);
@@ -54,6 +61,7 @@ const Profile = () => {
           setCooking(data.cooking || 'Sometimes');
           setGuests(data.guests || 'Sometimes');
           setSocialPreference(data.socialPreference || 'Balanced');
+          setPhotoURL(data.photoURL || '');
         } else {
           // Pre-fill name from auth if available
           setName(currentUser.displayName || '');
@@ -119,6 +127,7 @@ const Profile = () => {
         cooking,
         guests,
         socialPreference,
+        photoURL: photoURL || '',
         updatedAt: serverTimestamp()
       };
 
@@ -135,6 +144,25 @@ const Profile = () => {
       }
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handlePhotoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setError('Please select a valid image file (JPG, PNG, or WebP).');
+      return;
+    }
+
+    try {
+      setError('');
+      const dataUrl = await resizeImageToDataUrl(file);
+      setPhotoURL(dataUrl);
+    } catch (err) {
+      console.error('Failed to process profile image:', err);
+      setError('Could not process that image. Please try another photo.');
     }
   };
 
@@ -165,6 +193,53 @@ const Profile = () => {
           {/* Section 1: Basic Information */}
           <div className="form-section">
             <h2 className="form-section-title">👤 Basic Information</h2>
+
+            <div className="profile-photo-picker">
+              <img
+                src={getProfileAvatar({ id: currentUser?.uid, name, photoURL })}
+                alt={name || 'Your profile'}
+                className="profile-photo-preview"
+                onError={(e) => handleAvatarError(e, { name })}
+              />
+              <div className="profile-photo-controls">
+                <label className="btn btn-secondary profile-upload-label" htmlFor="photoUpload">
+                  Upload Photo
+                  <input
+                    id="photoUpload"
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoUpload}
+                    disabled={saving}
+                    hidden
+                  />
+                </label>
+                {photoURL && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => setPhotoURL('')}
+                    disabled={saving}
+                  >
+                    Use Default
+                  </button>
+                )}
+                <p className="profile-photo-hint">Upload your photo or pick a portrait below:</p>
+                <div className="preset-avatars-row">
+                  {PRESET_AVATARS.map((avatarSrc, idx) => (
+                    <button
+                      key={avatarSrc}
+                      type="button"
+                      className={`preset-avatar-btn ${photoURL === avatarSrc ? 'selected' : ''}`}
+                      onClick={() => setPhotoURL(avatarSrc)}
+                      disabled={saving}
+                      aria-label={`Select portrait ${idx + 1}`}
+                    >
+                      <img src={avatarSrc} alt={`Portrait ${idx + 1}`} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
             
             <div className="form-row">
               <div className="form-group">

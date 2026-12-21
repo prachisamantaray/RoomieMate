@@ -113,7 +113,31 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 0.75rem;
   margin-bottom: 1rem;
+}
+
+.match-user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.match-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 28%;
+  flex-shrink: 0;
+  border: 2px solid var(--border-warm);
+  background-color: var(--surface-warm);
+  box-shadow: var(--shadow-sm);
+}
+
+.match-user-title {
+  min-width: 0;
 }
 
 .match-user-title h2 {
@@ -312,6 +336,25 @@
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-header-with-avatar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 2rem;
+}
+
+.modal-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 28%;
+  flex-shrink: 0;
+  border: 2px solid var(--border-warm);
+  background-color: var(--surface-warm);
+  box-shadow: var(--shadow-sm);
 }
 
 .modal-header h2 {

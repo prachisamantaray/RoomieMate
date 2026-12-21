@@ -1,4 +1,5 @@
 import React from 'react';
+import { getProfileAvatar, handleAvatarError } from '../utils/avatar';
 
 const ProfileModal = ({ profile, onClose }) => {
   if (!profile) return null;
@@ -10,9 +11,17 @@ const ProfileModal = ({ profile, onClose }) => {
           ✕
         </button>
 
-        <div className="modal-header">
-          <h2>{profile.name}, {profile.age}</h2>
-          <p>📍 {profile.city} • {profile.college}</p>
+        <div className="modal-header modal-header-with-avatar">
+          <img
+            src={getProfileAvatar(profile)}
+            alt={profile.name || 'Roommate'}
+            className="modal-avatar"
+            onError={(e) => handleAvatarError(e, profile)}
+          />
+          <div>
+            <h2>{profile.name}, {profile.age}</h2>
+            <p>📍 {profile.city} • {profile.college}</p>
+          </div>
         </div>
 
         <div className="modal-detail-grid">
